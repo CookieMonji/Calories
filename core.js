@@ -24,8 +24,21 @@ export const parseDecimal = (s) => { const v = String(s).replace(',', '.').repla
 
 // ---- three ways to say how much: [label, grams for 1, true = a guess]
 export const unitsOf = (food) => { const fist = fistOf(food.name); return fist ? [['Grams', 1], food.pack || ['Spoons', 15, true], ['Fist size', fist, true]] : [['Grams', 1], ['Teaspoons', 5, true], ['Tablespoons', 14, true]]; };
-// last time's amount, else a small pack or a portion, else 100 g
-export const usual = (food) => food.g || (food.pack && food.id?.startsWith('mv:') !== true && food.pack[1] <= 400 ? food.pack[1] : 100);
+// ---- recipes. A recipe is a food with items, and its numbers per 100 g come from them
+// weight: what the pot weighs after cooking, null when it was not weighed
+export const potWeight = (r) => r.weight || r.items.reduce((s, x) => s + x.g, 0);
+export const perPot = (r) => { const w = potWeight(r); return w ? calc(r.items).map((v) => +(v * 100 / w).toFixed(3)) : [0, 0, 0, 0]; };
+// more than fits in 100 g of anything: the typed weight cannot be right
+export const tooLight = (r) => { const [k, p, c, f] = perPot(r); return k > 902 || p + c + f > 102; };
+
+// ---- days, as '2026-12-27'. A week runs Monday to Sunday
+export const toDate = (key) => { const [y, m, d] = key.split('-').map(Number); return new Date(y, m - 1, d); };
+export const moveDay = (key, by) => { const x = toDate(key); x.setDate(x.getDate() + by); return dayKey(x); };
+export const weekOf = (key) => { const first = moveDay(key, -((toDate(key).getDay() + 6) % 7)); return Array.from({ length: 7 }, (_, i) => moveDay(first, i)); };
+export const weekText = (keys) => { const [a, b] = [toDate(keys[0]), toDate(keys[6])], month = (x) => x.toLocaleDateString('en-GB', { month: 'long' }); return `${a.getDate()}${a.getMonth() === b.getMonth() ? '' : ` ${month(a)}`} to ${b.getDate()} ${month(b)}`; };
+
+// last time's amount, else a quarter of the pot, a small pack or a portion, else 100 g
+export const usual = (food) => food.g || (food.items && clamp(Math.round(potWeight(food) / 4), 1, 9999)) || (food.pack && food.id?.startsWith('mv:') !== true && food.pack[1] <= 400 ? food.pack[1] : 100);
 
 // ---- barcodes
 export const checks = (c) => /^(\d{8}|\d{12,13})$/.test(c) && [...c.padStart(13, '0')].reduce((s, x, i) => s + x * (i % 2 ? 3 : 1), 0) % 10 === 0;

@@ -290,3 +290,26 @@ input::placeholder{color:var(--t2);opacity:1}
 .credit{margin:22px var(--m) 0;font-size:14px;color:var(--t3);text-wrap:pretty}.say{color:var(--t2);font-size:15px;margin:0 4px 18px}
 .code.short{left:18%;right:18%}
 #toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#toast button{flex:none}
+
+/* ---- Step 2: favourites, recipes, copying */
+.listed{padding-top:14px}.nothing{padding-top:44px!important;text-align:center}.ib:disabled,.strip button:disabled{opacity:.35;pointer-events:none}.strip .some{background:var(--t3)}
+.inputs+.chips+.facts{padding-top:28px}#screen[data-page=recipe] .gl{margin-top:34px}.pot span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#items{padding-top:20px}#items:empty{padding-top:6px}.more{display:flex;align-items:center;padding-right:14px}.more .timerow{color:var(--t1);width:auto;flex:1}.more .ib{color:var(--acc)}
+.weigh{height:76px;margin-bottom:12px}.weigh[hidden]{display:none}.timerow .two{display:block}.two small{display:block;font-size:14px;font-weight:400;color:var(--t2);margin-top:2px}.two .guess{display:flex;gap:6px;align-items:center;color:var(--acc-hi)}.two .guess svg{color:inherit}.weigh .auto{color:var(--t2)}
+#screen[data-page=pot] .facts div:first-child b{font-size:40px}.facts{gap:8px}
+@media(max-width:390px){.strip{gap:2px;padding-inline:8px}.facts.wide div:first-child b{font-size:32px!important}.facts.wide b{font-size:18px}.facts.wide b .flame{font-size:20px;margin-left:2px}.facts.wide span{font-size:13px;gap:4px}}
+.item>span{padding:12px 8px 12px 0}.weigh .type:has(small) small{width:auto}.weigh .two{padding-right:12px}
+
+/* ---- Steps 3 and 4: weight, target, history, photos, connections */
+button.hw{display:block;margin:0 auto;line-height:1}.hh .none{color:#c9ccff;padding:22px 34px 24px;text-wrap:pretty}.hh .btn.sm{width:auto;margin:0 auto;padding:0 26px;background:rgb(240 244 255/.14)}
+.cal7 .blank b{color:var(--t3);font-weight:500}.cal7 button:disabled{opacity:.4}
+.plainlist .soft{color:var(--t1);font-weight:500}.plainlist .soft>span:first-child{display:flex;align-items:center;gap:14px}.plainlist .soft svg{color:var(--acc)}.plainlist .soft>span:last-child:not(:first-child){color:var(--t2);font-weight:400;font-size:16px}
+.num.kg{display:flex;align-items:baseline;justify-content:center}.num.kg small{display:inline;font-size:22px;color:var(--t2);margin-left:8px}.num.kg input{width:3.3em;text-align:center}
+.set .ask,.ask{color:var(--acc-hi)!important}.group #goals>.set{border-top:1px solid rgb(170 200 255/.08)}.group #goals+.set{border-top:1px solid rgb(170 200 255/.08)}
+.fill .three{margin-bottom:16px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fill .three{display:flex;gap:8px}.fill .three button{flex:1;height:48px;border-radius:24px;background:var(--s2);font-weight:600;font-size:16px}.fill .three .on{background:var(--t1);color:#0b1226}
+textarea{width:100%;display:block;margin:0 0 10px;padding:14px 16px;border-radius:14px;border:1.5px solid #5a6d9c;background:rgb(7 11 23/.5);color:var(--t1);font:400 16px/1.4 inherit;font-family:inherit;resize:none}textarea:focus{outline:none;border-color:var(--acc)}
+.step .hint:empty{display:none}.step .hint{margin:0 0 10px;font-size:15px;font-weight:400;display:flex;gap:8px;align-items:flex-start;text-align:left}
+#screen[data-page=check] .facts div:first-child b{font-size:40px}.panel{max-height:calc(100% - 24px);overflow-y:auto;scrollbar-width:none}
+.num.kg{margin-bottom:16px}.num.kg input{flex:none}.fill .pair{margin-bottom:16px}
+#nav .add,.add{flex:none}.item .guess{white-space:normal;align-items:flex-start}.item .guess svg{flex:none;margin-top:2px}
+@media(max-width:390px){.tabs{min-width:0}.tabs button{flex:0 1 70px;min-width:0}}
